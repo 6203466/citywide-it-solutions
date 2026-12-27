@@ -1,71 +1,519 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Gallery with Admin Control</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Image Gallery</title>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    padding: 20px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-h2 {
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg,#667eea,#764ba2,#f093fb);
+}
+
+header {
     text-align: center;
+    color: white;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+header p {
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+.upload-btn {
+    background: #00d2a0;
+    color: white;
+}
+
+.login-btn {
+    background: white;
+    color: #764ba2;
+}
+
+.logout-btn {
+    background: #ff4757;
+    color: white;
+}
+
+.status {
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    margin: 20px;
 }
 
 .gallery {
+    max-width: 1200px;
+    margin: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+    gap: 20px;
 }
 
-.gallery-item {
-    position: relative;
-    background: #fff;
-    border-radius: 8px;
+.card {
+    background: white;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 5px 20px #0003;
+    transition: .3s;
 }
 
-.gallery-item img {
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
+    display: block;
 }
 
+.card p {
+    padding: 10px;
+    color: #555;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+}
+
+.actions button {
+    flex: 1;
+    color: white;
+}
+
+.edit-btn {
+    background: #3498db;
+}
+
+.delete-btn {
+    background: #ff4757;
+}
+
+.empty {
+    text-align: center;
+    color: white;
+    grid-column: 1/-1;
+    padding: 40px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 15px;
+}
+
+.modal-box {
+    background: white;
+    padding: 25px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 15px;
+}
+
+.modal-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #764ba2;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.modal-box button {
+    width: 100%;
+    margin-top: 8px;
+    background: #764ba2;
+    color: white;
+}
+
+.modal-box .cancel {
+    background: #ff4757;
+}
+
+#fileInput {
+    display: none;
+}
+
+@media(max-width:600px) {
+    body { padding: 12px; }
+    header h1 { font-size: 27px; }
+
+    .gallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<h2>Image Gallery</h2>
+<header>
+    <h1>🌈 Smart Image Gallery</h1>
+    <p>Share your beautiful memories with everyone!</p>
 
-<!-- GALLERY -->
+    <div class="controls">
+
+        <button class="upload-btn"
+        onclick="document.getElementById('fileInput').click()">
+            ➕ Upload Image
+        </button>
+
+        <button class="login-btn" id="loginBtn"
+        onclick="openLogin()">
+            🔐 Admin Login
+        </button>
+
+        <button class="logout-btn" id="logoutBtn"
+        onclick="logout()" hidden>
+            Logout
+        </button>
+
+    </div>
+
+    <input type="file" id="fileInput"
+    accept="image/*">
+</header>
+
+<div class="status" id="status">
+    👤 Visitor Mode
+</div>
+
 <div class="gallery" id="gallery"></div>
 
+<!-- ADMIN LOGIN -->
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+
+        <h2>🔐 Admin Login</h2>
+
+        <input type="text" id="username"
+        placeholder="Enter Username">
+
+        <input type="password" id="password"
+        placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+        <button class="cancel"
+        onclick="closeLogin()">Cancel</button>
+
+    </div>
+</div>
+
 <script>
+
+// ADMIN DETAILS
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "Admin@123";
+
 const gallery = document.getElementById("gallery");
-loadImages();
+const fileInput = document.getElementById("fileInput");
 
-// Load Gallery
+let isAdmin = false;
+
+// LOAD IMAGES
+let images = JSON.parse(
+    localStorage.getItem("galleryImages") || "[]"
+);
+
+// SAVE IMAGES
+function saveImages() {
+    localStorage.setItem(
+        "galleryImages",
+        JSON.stringify(images)
+    );
+}
+
+// LOGIN MODAL
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+// ADMIN LOGIN
+function login() {
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    if (
+        username === ADMIN_USERNAME &&
+        password === ADMIN_PASSWORD
+    ) {
+        isAdmin = true;
+
+        closeLogin();
+        updateStatus();
+        loadImages();
+
+        alert("Admin Login Successful!");
+
+    } else {
+        alert("Invalid Username or Password!");
+    }
+}
+
+// LOGOUT
+function logout() {
+    isAdmin = false;
+    updateStatus();
+    loadImages();
+}
+
+// UPDATE STATUS
+function updateStatus() {
+
+    document.getElementById("status").innerText =
+        isAdmin
+        ? "✅ Admin Mode - Full Access"
+        : "👤 Visitor Mode - Upload Access";
+
+    document.getElementById("loginBtn").hidden = isAdmin;
+    document.getElementById("logoutBtn").hidden = !isAdmin;
+}
+
+// IMAGE VALIDATION
+function validateImage(file) {
+
+    if (!file || !file.type.startsWith("image/")) {
+        alert("Please select a valid image!");
+        return false;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Image must be smaller than 2 MB!");
+        return false;
+    }
+
+    return true;
+}
+
+// ADD IMAGE - VISITOR + ADMIN
+fileInput.addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!validateImage(file)) {
+        fileInput.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        images.push({
+            id: Date.now() + Math.random(),
+            src: e.target.result,
+            uploadedBy: isAdmin ? "Admin" : "Visitor"
+        });
+
+        try {
+            saveImages();
+            loadImages();
+            alert("Image Added Successfully!");
+        } catch(error) {
+            images.pop();
+            alert("Storage full! Please remove some images.");
+        }
+
+        fileInput.value = "";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// LOAD GALLERY
 function loadImages() {
-    gallery.innerHTML = "";
-    const images = JSON.parse(localStorage.getItem("galleryImages")) || [];
 
-    images.forEach((img, index) => {
-        const div = document.createElement("div");
-        div.className = "gallery-item";
+    gallery.innerHTML = "";
+
+    if (images.length === 0) {
+        gallery.innerHTML =
+            '<div class="empty">📷 No Images Available. Upload the first image!</div>';
+        return;
+    }
+
+    images.forEach((img,index) => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
         const image = document.createElement("img");
-        image.src = img;
-        image.alt = `Gallery image ${index + 1}`;
-        div.appendChild(image);
-        gallery.appendChild(div);
+        image.src = img.src;
+        image.alt = "Gallery image";
+        image.loading = "lazy";
+
+        const info = document.createElement("p");
+        info.textContent = "Uploaded by: " + img.uploadedBy;
+
+        card.append(image,info);
+
+        // ADMIN CONTROLS
+        if (isAdmin) {
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const edit = document.createElement("button");
+            edit.className = "edit-btn";
+            edit.innerText = "✏️ Update";
+
+            edit.onclick = function() {
+                updateImage(index);
+            };
+
+            const del = document.createElement("button");
+            del.className = "delete-btn";
+            del.innerText = "🗑 Delete";
+
+            del.onclick = function() {
+                deleteImage(index);
+            };
+
+            actions.append(edit,del);
+            card.appendChild(actions);
+        }
+
+        gallery.appendChild(card);
     });
 }
-</script>
+
+// UPDATE IMAGE - ADMIN ONLY
+function updateImage(index) {
+
+    if (!isAdmin) return;
+
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+
+    input.onchange = function(event) {
+
+        const file = event.target.files[0];
+
+        if (!file || !validateImage(file)) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const oldImage = images[index];
+
+            images[index] = {
+                ...oldImage,
+                src: e.target.result
+            };
+
+            try {
+                saveImages();
+                loadImages();
+                alert("Image Updated Successfully!");
+            } catch(error) {
+                images[index] = oldImage;
+                alert("Storage full! Update failed.");
+            }
+        };
+
+        reader.readAsDataURL(file);
+    };
+
+    input.click();
+}
+
+// DELETE IMAGE - ADMIN ONLY
+function deleteImage(index) {
+
+    if (!isAdmin) return;
+
+    if (confirm("Are you sure you want to delete this image?")) {
+
+        const deleted = images.splice(index,1)[0];
+
+        try {
+            saveImages();
+            loadImages();
+            alert("Image Deleted Successfully!");
+        } catch(error) {
+            images.splice(index,0,deleted);
+            alert("Unable to delete image.");
+        }
+    }
+}
+
+// INITIALIZE
+updateStatus();
+loadImages();
+
+</script>3
 
 </body>
 </html>
