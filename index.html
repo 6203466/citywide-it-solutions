@@ -139,6 +139,47 @@
             z-index: 1100;
         }
 
+        .hamburger-icon,
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        .hamburger-icon {
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            position: absolute;
+            left: 0;
+            content: "";
+        }
+
+        .hamburger-icon::before {
+            transform: translateY(-7px);
+        }
+
+        .hamburger-icon::after {
+            transform: translateY(7px);
+        }
+
+        .hamburger.active .hamburger-icon {
+            background: transparent;
+        }
+
+        .hamburger.active .hamburger-icon::before {
+            transform: rotate(45deg);
+        }
+
+        .hamburger.active .hamburger-icon::after {
+            transform: rotate(-45deg);
+        }
+
         .hamburger:focus-visible,
         .nav-link:focus-visible,
         .cta-btn-nav:focus-visible {
@@ -584,7 +625,7 @@
             aria-controls="nav-menu"
             type="button">
 
-            <i class="fas fa-bars"></i>
+            <span class="hamburger-icon" aria-hidden="true"></span>
 
         </button>
 
@@ -958,25 +999,19 @@
 
     const navMenu = document.getElementById("nav-menu");
 
-    const hamburgerIcon = hamburger.querySelector("i");
-
-
     // OPEN AND CLOSE MENU
 
     function toggleMenu() {
 
         const isOpen = navMenu.classList.toggle("active");
 
+        hamburger.classList.toggle("active", isOpen);
         hamburger.setAttribute("aria-expanded", isOpen);
 
         hamburger.setAttribute(
             "aria-label",
             isOpen ? "Close navigation menu" : "Open navigation menu"
         );
-
-        hamburgerIcon.classList.toggle("fa-bars", !isOpen);
-
-        hamburgerIcon.classList.toggle("fa-times", isOpen);
 
     }
 
@@ -993,14 +1028,11 @@
         link.addEventListener("click", function() {
 
             navMenu.classList.remove("active");
+            hamburger.classList.remove("active");
 
             hamburger.setAttribute("aria-expanded", "false");
 
             hamburger.setAttribute("aria-label", "Open navigation menu");
-
-            hamburgerIcon.classList.remove("fa-times");
-
-            hamburgerIcon.classList.add("fa-bars");
 
         });
 
@@ -1014,14 +1046,11 @@
         if (event.key === "Escape") {
 
             navMenu.classList.remove("active");
+            hamburger.classList.remove("active");
 
             hamburger.setAttribute("aria-expanded", "false");
 
             hamburger.setAttribute("aria-label", "Open navigation menu");
-
-            hamburgerIcon.classList.remove("fa-times");
-
-            hamburgerIcon.classList.add("fa-bars");
 
         }
 
@@ -1035,14 +1064,11 @@
         if (window.innerWidth > 768) {
 
             navMenu.classList.remove("active");
+            hamburger.classList.remove("active");
 
             hamburger.setAttribute("aria-expanded", "false");
 
             hamburger.setAttribute("aria-label", "Open navigation menu");
-
-            hamburgerIcon.classList.remove("fa-times");
-
-            hamburgerIcon.classList.add("fa-bars");
 
         }
 
