@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CityWide IT Solutions | CCTV & Laptop Repair</title>
+
+    <meta name="description"
+        content="CityWide IT Solutions provides CCTV installation, laptop repair, computer repair and IT services in Bettiah, Bihar.">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        /* ================= GLOBAL CSS ================= */
+
+        :root {
+            --primary-blue: #0056b3;
+            --primary-green: #28a745;
+            --dark-bg: #111;
+            --light-bg: #f4f7f6;
+            --text-color: #333;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+
+            padding: 12px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+
+        .logo-container img {
+            height: 60px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* NAVIGATION LINKS */
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        /* CALL BUTTON */
+
+        .cta-btn-nav {
+            background: var(--primary-blue);
+            color: white;
+
+            padding: 10px 20px;
+            border-radius: 5px;
+
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .cta-btn-nav:hover {
+            background: var(--primary-green);
+        }
+
+        /* HAMBURGER BUTTON */
+
+        .hamburger {
+            display: none;
+
+            background: none;
+            border: none;
+
+            font-size: 27px;
+            color: var(--primary-blue);
+
+            cursor: pointer;
+            padding: 8px;
+
+            z-index: 1100;
+        }
+
+        .hamburger:focus-visible,
+        .nav-link:focus-visible,
+        .cta-btn-nav:focus-visible {
+            outline: 3px solid var(--primary-green);
+            outline-offset: 4px;
+        }
+
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+            background:
+                linear-gradient(
+                    rgba(0, 40, 85, 0.88),
+                    rgba(0, 40, 85, 0.88)
+                ),
+                url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1600');
+
+            background-size: cover;
+            background-position: center;
+
+            min-height: 600px;
+
+            padding: 80px 5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+            gap: 40px;
+
+            color: white;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+
+            padding: 8px 15px;
+            border-radius: 20px;
+
+            font-size: 14px;
+        }
+
+        .badge i {
+            margin-right: 5px;
+        }
+
+
+        /* ================= BOOKING FORM ================= */
+
+        .booking-card {
+            background: white;
+            color: var(--text-color);
+
+            padding: 30px;
+            border-radius: 10px;
+
+            width: 100%;
+            max-width: 400px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+            border-top: 5px solid var(--primary-green);
+        }
+
+        .booking-card h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+
+            border: 1px solid #ddd;
+            border-radius: 5px;
+
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .error-message {
+            display: none;
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+
+            padding: 13px;
+
+            background: var(--primary-blue);
+            color: white;
+
+            border: none;
+            border-radius: 5px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-green);
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            background: #111;
+            color: #ccc;
+
+            padding: 60px 5% 20px;
+
+            font-size: 14px;
+        }
+
+        .footer-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 40px;
+
+            max-width: 1200px;
+            margin: auto;
+
+            border-bottom: 1px solid #333;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 18px;
+
+            margin-bottom: 20px;
+
+            border-left: 4px solid var(--primary-green);
+            padding-left: 10px;
+        }
+
+        .footer-col p {
+            margin-bottom: 12px;
+
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .footer-col i {
+            color: var(--primary-green);
+            margin-top: 5px;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-green);
+        }
+
+        .business-details span {
+            display: block;
+            margin-bottom: 5px;
+
+            font-family: monospace;
+            color: #aaa;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+
+        /* ================= TABLET RESPONSIVE ================= */
+
+        @media (max-width: 992px) {
+
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .nav-menu {
+                gap: 15px;
+            }
+
+            .nav-link {
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+        }
+
+
+        /* ================= MOBILE NAVBAR ================= */
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                padding: 10px 20px;
+            }
+
+            .logo-container img {
+                height: 50px;
+            }
+
+            /* SHOW HAMBURGER */
+
+            .hamburger {
+                display: block;
+            }
+
+            /* MOBILE MENU */
+
+            .nav-menu {
+                position: fixed;
+
+                top: 0;
+                left: -100%;
+
+                width: 100%;
+                height: 100vh;
+
+                background: white;
+
+                display: flex;
+                flex-direction: column;
+
+                justify-content: center;
+                align-items: center;
+
+                gap: 0;
+
+                transition: left 0.35s ease;
+
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+
+                z-index: 1050;
+            }
+
+            /* ACTIVE MENU */
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+
+                width: 100%;
+
+                padding: 15px;
+
+                font-size: 18px;
+
+                border-bottom: 1px solid #eee;
+            }
+
+            .cta-btn-nav {
+                margin-top: 20px;
+                margin-bottom: 20px;
+            }
+
+            /* HERO */
+
+            .hero {
+                padding: 50px 20px;
+
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding: 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            /* BOOKING FORM */
+
+            .booking-card {
+                max-width: 450px;
+                margin: auto;
+                text-align: left;
+            }
+
+        }
+
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media (max-width: 480px) {
+
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .logo-container img {
+                height: 42px;
+            }
+
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 7px 10px;
+            }
+
+            .booking-card {
+                padding: 20px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .footer-container {
+                gap: 30px;
+            }
+
+        }
+
+
+        /* REDUCE ANIMATION FOR ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo-container">
+
+            <a href="#">
+                <img src="../img/project5.jpeg"
+                    alt="CityWide IT Solutions Logo">
+            </a>
+
+        </div>
+
+
+        <!-- HAMBURGER BUTTON -->
+
+        <button class="hamburger"
+            id="hamburger"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            type="button">
+
+            <i class="fas fa-bars"></i>
+
+        </button>
+
+
+        <!-- NAVIGATION MENU -->
+
+        <ul class="nav-menu" id="nav-menu">
+
+            <li>
+                <a href="#" class="nav-link">Home</a>
+            </li>
+
+            <li>
+                <a href="service.html" class="nav-link">Services</a>
+            </li>
+
+            <li>
+                <a href="laptop.html" class="nav-link">Laptop Repair</a>
+            </li>
+
+            <li>
+                <a href="about.html" class="nav-link">About Us</a>
+            </li>
+
+            <li>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+            </li>
+
+            <li>
+                <a href="tel:+919346872608" class="cta-btn-nav">
+                    Call Now
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Smart Technology & Trusted Solution
+        </h1>
+
+        <p>
+            Expert Repair & Installation for Laptops,
+            Computers, and CCTV Systems.
+            Serving Bettiah & Pashchim Champaran.
+        </p>
+
+
+        <div class="hero-badges">
+
+            <span class="badge">
+                <i class="fas fa-tools"></i>
+                Fast Repair
+            </span>
+
+            <span class="badge">
+                <i class="fas fa-shield-alt"></i>
+                Genuine Parts
+            </span>
+
+            <span class="badge">
+
+                <i class="fas fa-map-marker-alt"></i>
+
+                <a href="https://maps.app.goo.gl/URpRWaCVSKDtBgux5"
+                    target="_blank"
+                    rel="noopener">
+                    Doorstep Service
+                </a>
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= BOOKING FORM ================= -->
+
+    <div class="booking-card">
+
+        <h3>Book A Service</h3>
+
+
+        <form id="serviceForm">
+
+            <div class="form-group">
+
+                <label for="custName">Your Name</label>
+
+                <input
+                    type="text"
+                    id="custName"
+                    class="form-input"
+                    placeholder="Enter your name"
+                    maxlength="80"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="custMobile">Mobile Number</label>
+
+                <input
+                    type="tel"
+                    id="custMobile"
+                    class="form-input"
+                    placeholder="Enter 10 digit mobile number"
+                    inputmode="numeric"
+                    maxlength="10"
+                    pattern="[6-9][0-9]{9}"
+                    required>
+
+                <div id="mobileError" class="error-message">
+
+                    Invalid mobile number!
+                    Please enter a valid 10-digit number.
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="serviceType">Service Required</label>
+
+                <select id="serviceType"
+                    class="form-input"
+                    required>
+
+                    <option value="" disabled selected>
+                        Select Service...
+                    </option>
+
+                    <option value="CCTV Installation/Repair">
+                        CCTV Installation/Repair
+                    </option>
+
+                    <option value="Laptop Repair">
+                        Laptop Repair
+                    </option>
+
+                    <option value="Desktop Support">
+                        Desktop Support
+                    </option>
+
+                    <option value="Printer / Accessories">
+                        Printer / Accessories
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="issueType">Issue Description</label>
+
+                <select id="issueType"
+                    class="form-input"
+                    required>
+
+                    <option value="" disabled selected>
+                        Select Issue...
+                    </option>
+
+                    <option value="Camera Installation">
+                        Camera Installation
+                    </option>
+
+                    <option value="Laptop Repair">
+                        Laptop Repair
+                    </option>
+
+                    <option value="Windows Installation">
+                        Windows Installation
+                    </option>
+
+                    <option value="Camera Not Recording">
+                        Camera Not Recording
+                    </option>
+
+                    <option value="General Service">
+                        General Service
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+
+                <i class="fab fa-whatsapp"></i>
+                Send to WhatsApp
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+
+        <!-- BUSINESS DETAILS -->
+
+        <div class="footer-col business-details">
+
+            <h4>CityWide IT Solutions</h4>
+
+            <p>
+                Leading IT sales and service provider in Bihar.
+            </p>
+
+            <span>
+                <strong>GSTIN:</strong> 10DNDPK1618B1ZV
+            </span>
+
+            <span>
+                <strong>PAN:</strong> DNDPK1618B
+            </span>
+
+        </div>
+
+
+
+        <!-- CONTACT DETAILS -->
+
+        <div class="footer-col">
+
+            <h4>Contact Us</h4>
+
+            <p>
+
+                <i class="fas fa-map-marker-alt"></i>
+
+                <a href="https://maps.app.goo.gl/URpRWaCVSKDtBgux5"
+                    target="_blank"
+                    rel="noopener">
+
+                    Hospital Road, Bettiah,
+                    Pashchim Champaran,
+                    Bihar - 845438
+
+                </a>
+
+            </p>
+
+
+            <p>
+
+                <i class="fas fa-phone-alt"></i>
+
+                <a href="tel:+919346872608">
+                    +91 93468 72608
+                </a>
+
+            </p>
+
+
+            <p>
+
+                <i class="fas fa-phone-alt"></i>
+
+                <a href="tel:+919412826106">
+                    +91 94128 26106
+                </a>
+
+            </p>
+
+
+            <p>
+
+                <i class="fas fa-envelope"></i>
+
+                <a href="mailto:citywideitsolutions@gmail.com">
+                    citywideitsolutions@gmail.com
+                </a>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- SERVICES -->
+
+        <div class="footer-col">
+
+            <h4>Our Services</h4>
+
+            <ul>
+
+                <li>
+                    <a href="service.html">
+                        &gt; CCTV Camera Setup
+                    </a>
+                </li>
+
+                <li>
+                    <a href="laptop.html">
+                        &gt; Laptop Screen Repair
+                    </a>
+                </li>
+
+                <li>
+                    <a href="service.html">
+                        &gt; Accessories
+                    </a>
+                </li>
+
+                <li>
+                    <a href="service.html">
+                        &gt; Computer Service
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+        &copy; 2026 CityWide IT Solutions.
+        All Rights Reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    /* ==================================
+       RESPONSIVE NAVBAR JAVASCRIPT
+    ================================== */
+
+    const hamburger = document.getElementById("hamburger");
+
+    const navMenu = document.getElementById("nav-menu");
+
+    const hamburgerIcon = hamburger.querySelector("i");
+
+
+    // OPEN AND CLOSE MENU
+
+    function toggleMenu() {
+
+        const isOpen = navMenu.classList.toggle("active");
+
+        hamburger.setAttribute("aria-expanded", isOpen);
+
+        hamburger.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        hamburgerIcon.classList.toggle("fa-bars", !isOpen);
+
+        hamburgerIcon.classList.toggle("fa-times", isOpen);
+
+    }
+
+
+    hamburger.addEventListener("click", toggleMenu);
+
+
+    // CLOSE MENU AFTER CLICKING ANY NAVIGATION LINK
+
+    const navLinks = document.querySelectorAll(".nav-menu a");
+
+    navLinks.forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navMenu.classList.remove("active");
+
+            hamburger.setAttribute("aria-expanded", "false");
+
+            hamburger.setAttribute("aria-label", "Open navigation menu");
+
+            hamburgerIcon.classList.remove("fa-times");
+
+            hamburgerIcon.classList.add("fa-bars");
+
+        });
+
+    });
+
+
+    // CLOSE MENU WHEN PRESSING ESCAPE
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+
+            navMenu.classList.remove("active");
+
+            hamburger.setAttribute("aria-expanded", "false");
+
+            hamburger.setAttribute("aria-label", "Open navigation menu");
+
+            hamburgerIcon.classList.remove("fa-times");
+
+            hamburgerIcon.classList.add("fa-bars");
+
+        }
+
+    });
+
+
+    // CLOSE MENU WHEN SCREEN BECOMES DESKTOP SIZE
+
+    window.addEventListener("resize", function() {
+
+        if (window.innerWidth > 768) {
+
+            navMenu.classList.remove("active");
+
+            hamburger.setAttribute("aria-expanded", "false");
+
+            hamburger.setAttribute("aria-label", "Open navigation menu");
+
+            hamburgerIcon.classList.remove("fa-times");
+
+            hamburgerIcon.classList.add("fa-bars");
+
+        }
+
+    });
+
+
+
+    /* ==================================
+       WHATSAPP BOOKING FORM JAVASCRIPT
+    ================================== */
+
+    const serviceForm = document.getElementById("serviceForm");
+
+    const mobileInput = document.getElementById("custMobile");
+
+    const mobileError = document.getElementById("mobileError");
+
+
+    // HIDE ERROR WHEN USER ENTERS VALID NUMBER
+
+    mobileInput.addEventListener("input", function() {
+
+        mobileInput.value = mobileInput.value.replace(/\D/g, "");
+
+        if (/^[6-9]\d{9}$/.test(mobileInput.value)) {
+
+            mobileError.style.display = "none";
+
+        }
+
+    });
+
+
+    // FORM SUBMISSION
+
+    serviceForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        // GET FORM VALUES
+
+        const name = document.getElementById("custName").value.trim();
+
+        const mobile = mobileInput.value.trim();
+
+        const service = document.getElementById("serviceType").value;
+
+        const issue = document.getElementById("issueType").value;
+
+
+        // MOBILE NUMBER VALIDATION
+
+        const phoneRegex = /^[6-9]\d{9}$/;
+
+
+        if (!phoneRegex.test(mobile)) {
+
+            mobileError.style.display = "block";
+
+            mobileInput.focus();
+
+            return;
+
+        }
+
+
+        mobileError.style.display = "none";
+
+
+        // WHATSAPP BUSINESS NUMBER
+
+        const ownerNumber = "919346872608";
+
+
+        // CREATE WHATSAPP MESSAGE
+
+        const message =
+
+            "Hello CityWide IT Solutions!\n\n" +
+
+            "I want to book a service.\n\n" +
+
+            "*Customer Details*\n" +
+
+            "Name: " + name + "\n" +
+
+            "Mobile: " + mobile + "\n" +
+
+            "Service: " + service + "\n" +
+
+            "Issue: " + issue + "\n\n" +
+
+            "Please contact me regarding this service.";
+
+
+        // ENCODE MESSAGE
+
+        const encodedMessage = encodeURIComponent(message);
+
+
+        // WHATSAPP URL
+
+        const whatsappURL =
+            "https://wa.me/" + ownerNumber +
+            "?text=" + encodedMessage;
+
+
+        // OPEN WHATSAPP
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    });
+
+</script>
+
+
+</body>
+</html>

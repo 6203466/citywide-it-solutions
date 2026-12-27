@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gallery with Admin Control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.login-box, .upload-box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: red;
+    color: #fff;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    display: none;
+}
+
+.admin .delete-btn {
+    display: block;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Image Gallery</h2>
+
+<!-- ADMIN LOGIN -->
+<div class="login-box" id="loginBox">
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<!-- UPLOAD (ADMIN ONLY) -->
+<div class="upload-box hidden" id="uploadBox">
+    <input type="file" id="imageUpload" accept="image/*" multiple>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery"></div>
+
+<script>
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "admin123";
+
+let isAdmin = localStorage.getItem("isAdmin") === "true";
+const gallery = document.getElementById("gallery");
+const uploadBox = document.getElementById("uploadBox");
+const loginBox = document.getElementById("loginBox");
+
+// Load images on page load
+loadImages();
+updateAdminUI();
+
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        isAdmin = true;
+        localStorage.setItem("isAdmin", "true");
+        updateAdminUI();
+    } else {
+        alert("Invalid Login");
+    }
+}
+
+function logout() {
+    isAdmin = false;
+    localStorage.removeItem("isAdmin");
+    updateAdminUI();
+}
+
+function updateAdminUI() {
+    if (isAdmin) {
+        uploadBox.classList.remove("hidden");
+        loginBox.classList.add("hidden");
+        document.body.classList.add("admin");
+    } else {
+        uploadBox.classList.add("hidden");
+        loginBox.classList.remove("hidden");
+        document.body.classList.remove("admin");
+    }
+}
+
+// Upload Images
+document.getElementById("imageUpload").addEventListener("change", function () {
+    const files = this.files;
+    let images = JSON.parse(localStorage.getItem("galleryImages")) || [];
+
+    for (let file of files) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            images.push(e.target.result);
+            localStorage.setItem("galleryImages", JSON.stringify(images));
+            loadImages();
+        };
+        reader.readAsDataURL(file);
+    }
+    this.value = "";
+});
+
+// Load Gallery
+function loadImages() {
+    gallery.innerHTML = "";
+    const images = JSON.parse(localStorage.getItem("galleryImages")) || [];
+
+    images.forEach((img, index) => {
+        const div = document.createElement("div");
+        div.className = "gallery-item";
+        div.innerHTML = `
+            <img src="${img}">
+            <button class="delete-btn" onclick="deleteImage(${index})">Delete</button>
+        `;
+        gallery.appendChild(div);
+    });
+}
+
+// Delete Image (Admin Only)
+function deleteImage(index) {
+    if (!isAdmin) return;
+
+    let images = JSON.parse(localStorage.getItem("galleryImages")) || [];
+    images.splice(index, 1);
+    localStorage.setItem("galleryImages", JSON.stringify(images));
+    loadImages();
+}
+</script>
+
+</body>
+</html>
